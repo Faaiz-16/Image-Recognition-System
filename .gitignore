@@ -1,0 +1,38 @@
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# Environment variables / secrets
+.env
+.env.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# macOS
+.DS_Store
+
+# User uploads (keep folder, ignore uploaded images)
+static/uploads/*
+!static/uploads/.gitkeep
+
+# Logs and temp files
+*.log
+tmp/
+
+# Jupyter
+.ipynb_checkpoints/

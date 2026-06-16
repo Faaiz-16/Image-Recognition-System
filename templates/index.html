@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Recognition System</title>
+    <!-- Apply saved theme before page renders to avoid flash -->
+    <script>
+        (function () {
+            var savedTheme = localStorage.getItem("irs-theme");
+            if (!savedTheme && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+                savedTheme = "dark";
+            }
+            if (savedTheme) {
+                document.documentElement.setAttribute("data-theme", savedTheme);
+            }
+        })();
+    </script>
+    <!-- Custom stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Main page wrapper -->
+    <div class="page-wrapper">
+        <header class="header">
+            <div class="header-row">
+                <div class="header-content">
+                    <div class="logo-icon" aria-hidden="true">IR</div>
+                    <div>
+                        <h1>Image Recognition System</h1>
+                        <p class="subtitle">Upload an image and get real-time object predictions powered by a CNN model.</p>
+                    </div>
+                </div>
+                <button
+                    type="button"
+                    id="themeToggle"
+                    class="theme-toggle"
+                    aria-label="Toggle dark mode"
+                    title="Toggle dark/light mode"
+                >
+                    <span id="themeToggleIcon" class="theme-toggle-icon" aria-hidden="true">🌙</span>
+                    <span id="themeToggleLabel">Dark</span>
+                </button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Upload & Preview Card -->
+            <section class="card upload-card">
+                <h2>Upload Image</h2>
+                <p class="card-description">Select a JPG, PNG, or WEBP image (max 16 MB).</p>
+
+                {% if class_labels %}
+                <p class="supported-classes">
+                    <strong>Supported classes:</strong>
+                    {{ class_labels | join(', ') }}
+                </p>
+                {% endif %}
+
+                <!-- Hidden file input -->
+                <input
+                    type="file"
+                    id="imageInput"
+                    accept="image/jpeg,image/png,image/jpg,image/bmp,image/webp"
+                    hidden
+                >
+
+                <!-- Custom upload button triggers file input -->
+                <button type="button" id="uploadBtn" class="btn btn-secondary">
+                    Choose Image
+                </button>
+
+                <!-- Image preview area -->
+                <div class="preview-container" id="previewContainer">
+                    <div class="preview-placeholder" id="previewPlaceholder">
+                        <span class="placeholder-icon" aria-hidden="true">+</span>
+                        <p>No image selected</p>
+                        <p class="hint">Your preview will appear here</p>
+                    </div>
+                    <img id="imagePreview" class="image-preview hidden" alt="Uploaded image preview">
+                </div>
+
+                <!-- Predict button -->
+                <button type="button" id="predictBtn" class="btn btn-primary" disabled>
+                    Predict Object
+                </button>
+
+                <!-- Loading indicator -->
+                <div id="loadingIndicator" class="loading-indicator hidden">
+                    <div class="spinner"></div>
+                    <p>Analyzing image with AI model...</p>
+                </div>
+
+                <!-- Error message area -->
+                <div id="errorMessage" class="message-box error-box hidden" role="alert"></div>
+            </section>
+
+            <!-- Prediction Results Card -->
+            <section class="card result-card hidden" id="resultCard">
+                <h2>Prediction Result</h2>
+
+                <div class="result-main">
+                    <div class="result-label-group">
+                        <span class="result-label-title">Predicted Class</span>
+                        <p id="predictedClass" class="predicted-class">—</p>
+                    </div>
+
+                    <div class="confidence-group">
+                        <div class="confidence-header">
+                            <span class="result-label-title">Confidence</span>
+                            <span id="confidenceValue" class="confidence-value">0%</span>
+                        </div>
+                        <div class="confidence-bar-track">
+                            <div id="confidenceBar" class="confidence-bar-fill"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Top 3 predictions list -->
+                <div class="top-predictions">
+                    <h3>Top 3 Predictions</h3>
+                    <ul id="topPredictionsList" class="predictions-list"></ul>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- JavaScript for preview and API calls -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
