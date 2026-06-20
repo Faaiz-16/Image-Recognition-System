@@ -234,20 +234,9 @@ Image_Recognition_System/
 
 ## Screenshots
 
-> Add screenshots of your running application here for your portfolio/resume.
-
-| Screenshot | Description |
-|------------|-------------|
-| `docs/screenshots/home.png` | Home page with upload UI |
-| `docs/screenshots/preview.png` | Image preview after selection |
-| `docs/screenshots/result.png` | Prediction result with confidence |
-| `docs/screenshots/training_graphs.png` | Training accuracy/loss graphs |
-
-**Placeholder paths** — capture screenshots and save them under `docs/screenshots/`:
-
-1. Run `python app.py` and open the web UI
-2. Upload an image and run a prediction
-3. Open `model/training_accuracy.png` for training results
+![Home](docs/screenshots/home.png)
+![Preview](docs/screenshots/preview.png)
+![Result](docs/screenshots/result.png)
 
 ---
 
@@ -279,6 +268,8 @@ Image_Recognition_System/
 ---
 
 ## Author
+
+Faaiz Ali - alisyedfaaiz@gmail.com
 
 Built as an internship-level full-stack ML project demonstrating Python, Flask, TensorFlow, and OpenCV integration.
 
